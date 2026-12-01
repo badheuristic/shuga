@@ -8,13 +8,13 @@ def parse_blocks(source: str) -> str:
          blocks.append(f"<p>{text}</p>")
          current_paragraph.clear()
 
-   # TODO: implement different heading levls 
    for line in source.splitlines():
       if line == "":
          finish_paragraph()
-      elif line.startswith("# "):
+      elif line.startswith("#") and "# " in line and not line.startswith("#######"):
          finish_paragraph()
-         blocks.append(f"<h1>{line[2:]}</h1>")
+         heading_level = line.count('#')
+         blocks.append(f"<h{heading_level}>{line[heading_level + 1:].strip()}</h{heading_level}>")
       else:
          current_paragraph.append(line)
 
