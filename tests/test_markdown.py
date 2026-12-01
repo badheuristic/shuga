@@ -1,6 +1,8 @@
 import unittest
 from sitegen.markdown import parse_blocks as parse
 
+# TODO: refactor all the paragraph tests to a signel test function with subtests
+
 class TestParagraphs(unittest.TestCase):
     def test_empty_input(self):
         self.assertEqual(parse(""), "")
@@ -39,6 +41,22 @@ class TestParagraphs(unittest.TestCase):
         self.assertEqual(
             parse("An introduction.\n\n# Heading 1"),
             "<p>An introduction.</p>\n<h1>Heading 1</h1>"
+        )
+
+    def test_heading_levels(self):
+        self.assertEqual(
+            parse("## Heading 2"),
+            "<h2>Heading 2</h2>"
+        )
+        self.assertEqual(
+            parse("### Heading 3"),
+            "<h3>Heading 3</h3>"
+        )
+
+    def test_way_too_many_hashes(self):
+        self.assertEqual(
+            parse("####### Heading 7"),
+            "<p>####### Heading 7</p>"
         )
 
 if __name__ == "__main__":
