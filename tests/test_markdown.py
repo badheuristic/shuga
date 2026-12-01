@@ -1,5 +1,5 @@
 import unittest
-from sitegen.markdown import parse
+from sitegen.markdown import parse_blocks as parse
 
 class TestParagraphs(unittest.TestCase):
     def test_empty_input(self):
@@ -24,6 +24,21 @@ class TestParagraphs(unittest.TestCase):
         self.assertEqual(
             parse("This is the\nsame line."),
             "<p>This is the same line.</p>"
+        )
+
+    def test_two_empty_lines(self):
+        self.assertEqual(parse("\n\n"), "")
+
+    def test_heading_one(self):
+        self.assertEqual(
+            parse("# Heading 1"),
+            "<h1>Heading 1</h1>"
+        )
+
+    def test_heading_with_paragraph(self):
+        self.assertEqual(
+            parse("An introduction.\n\n# Heading 1"),
+            "<p>An introduction.</p>\n<h1>Heading 1</h1>"
         )
 
 if __name__ == "__main__":
