@@ -53,6 +53,11 @@ class TestParagraphs(unittest.TestCase):
             "<h3>Heading 3</h3>"
         )
 
+        self.assertEqual(
+            parse("###### Heading 6"),
+            "<h6>Heading 6</h6>"
+        )
+
     def test_way_too_many_hashes(self):
         self.assertEqual(
             parse("####### Heading 7"),
